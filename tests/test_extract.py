@@ -1,6 +1,8 @@
 """Tests for archive extraction functionality."""
 
 import os
+import platform
+import subprocess
 import zipfile
 
 import pytest
@@ -135,5 +137,7 @@ class TestExtractUpdate:
 
         extract_dir = os.path.join(temp_dir, "extracted")
 
-        with pytest.raises(zipfile.BadZipFile):
+        # On macOS the archive is extracted by ditto, which reports failure by exit status.
+        expected = subprocess.CalledProcessError if platform.system() == "Darwin" else zipfile.BadZipFile
+        with pytest.raises(expected):
             extract_update(invalid_zip, extract_dir)
