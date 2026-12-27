@@ -122,6 +122,12 @@ class TestExtractUpdate:
             pass  # Empty zip
 
         extract_dir = os.path.join(temp_dir, "extracted")
+        if platform.system() == "Darwin":
+            # On macOS the archive is extracted by ditto, which rejects an empty zip.
+            with pytest.raises(subprocess.CalledProcessError):
+                extract_update(zip_path, extract_dir)
+            return
+
         result = extract_update(zip_path, extract_dir)
 
         assert result == extract_dir
