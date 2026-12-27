@@ -12,7 +12,7 @@ Plan: "improve CI for the packages you can with your own prs and merge them"
 
 State: PR open. The first macOS run passed 71 of 72 tests on both Python versions; the empty-zip test failed and is corrected.
 
-Decisions and why: The macOS job uses the same locked commands as Windows, on Python 3.8 (lowest declared) and 3.13 (newest stable version the pinned uv offers). Lint, types and build stay on Windows.
+Decisions and why: The macOS job uses the same locked commands as Windows, on Python 3.8 (lowest declared) and 3.13 (newest stable version the pinned uv offers). Lint, types and build stay on Windows. The macOS job uses macos-15-intel, because GitHub cancelled Apple Silicon jobs that never got a machine.
 
 Surprises: The lock installs pywin32 only on Windows, so tests that patch win32api need a stand-in elsewhere. On macOS extraction uses ditto, so an invalid archive raises CalledProcessError, not BadZipFile. ditto also rejects an empty zip ("Incorrect pkzip signature", exit status 1), so test_extract_empty_zip expects that error on macOS. zizmor's online audits are blocked by the local firewall and first run in hosted CI.
 
