@@ -1,6 +1,7 @@
 """Shared pytest fixtures for autoupdate tests."""
 
 import os
+import sys
 import tempfile
 import zipfile
 from unittest.mock import Mock
@@ -107,6 +108,13 @@ def chunked_file_content():
     """Create chunked file content to test streaming."""
     chunks = [b"chunk1" * 100, b"chunk2" * 100, b"chunk3" * 100]
     return chunks, b"".join(chunks)
+
+
+@pytest.fixture(autouse=True)
+def win32api_stand_in(monkeypatch):
+    """Let the mocked Windows tests patch win32api where pywin32 is not installed."""
+    if sys.platform != "win32":
+        monkeypatch.setitem(sys.modules, "win32api", Mock(spec=["ShellExecute"]))
 
 
 @pytest.fixture(autouse=True)
